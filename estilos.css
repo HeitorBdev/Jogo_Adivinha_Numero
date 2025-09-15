@@ -1,0 +1,179 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo da página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #80deea);
+    color: #333;
+    text-align: center;
+    padding: 40px 20px 80px 20px;
+}
+
+main {
+    min-height: calc(100vh - 40px); /*altura da tela menos do rodapé */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+#container{
+    width: 90%;
+    max-width: 500px;
+    margin: 40px auto;
+    background: linear-gradient(135deg, #e0f7fa, #80deea);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Título */
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #00796b;
+}
+
+/* Texto explicativo */
+p {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+/* Campo de input */
+input[type="number"] {
+    padding: 10px;
+    font-size: 1em;
+    width: 200px;
+    border: 2px solid #00796b;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: #004d40;
+}
+
+/* Botões */
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #00796b;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #004d40;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Mensagens */
+#mensagem {
+    font-weight: bold;
+    font-size: 1.3em;
+    margin-top: 20px;
+}
+
+#historicoPalpites {
+  margin-top: 30px;
+  text-align: left;
+}
+
+#historicoPalpites h3 {
+  font-size: 1.1em;
+  color: #00796b;
+  margin-bottom: 10px;
+}
+
+#listaPalpites {
+  list-style: none;
+  padding-left: 0;
+  font-size: 1em;
+  color: #333;
+}
+
+#listaPalpites li {
+  margin-bottom: 5px;
+}
+
+#listaPalpites {
+  list-style: none;
+  padding-left: 0;
+  font-size: 1em;
+  color: #b71c1c; /* vermelho escuro */
+  font-style: italic;
+}
+
+
+#tentativasRestantes {
+    font-size: 1.1em;
+    color: #555;
+}
+
+/* Fazer o contêiner "pulsar" quando o usuário acertar o número*/
+@keyframes pulsar{
+    0%{
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0, 150, 136, 0.3);
+    }
+    50%{
+        transform: scale(1.03);
+        box-shadow: 0 0 20px rgba(0, 150, 136, 0.5);
+    }
+    100%{
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(0, 150, 136, 0.3);
+    }
+}
+
+.pulsando{
+    animation: pulsar 0.6s ease-in-out 3;
+}
+
+/* Botão de reinício */
+#botaoReiniciar {
+    display: none;
+}
+
+/* Rodapé */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #5fc0b0;
+    color: #504c4c;
+    font-size: 0.7em;
+    text-align: left;
+    padding: 8px 10px;
+    border-top: 1px solid #5fc0b0;
+    z-index: 1000;
+}
+
+footer a{
+    color: inherit;
+    text-decoration: underline;
+    font-style: italic;
+    font-weight: normal;
+}
+
+footer a:hover{
+    text-decoration: none; /* Remove o traço ao passar o mouse */
+    border-bottom: 1px dashed #504c4c;
+    cursor: pointer;
+}
